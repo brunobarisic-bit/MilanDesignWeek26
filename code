@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" id="themeColorMeta" />
+<title>Milano Design Week 2026 — Guide App v11</title>
+<style>
+:root{
+  --bg:#f5f5f7; --surface:#ffffff; --surface2:#f0f1f5; --text:#111114; --muted:#6e6e73; --line:rgba(17,17,20,.08);
+  --accent:#111114; --blue:#1f6feb; --green:#1f7a5a; --orange:#a86111; --pink:#b24372; --shadow:0 10px 28px rgba(0,0,0,.08);
+  --safe-bottom:calc(84px + env(safe-area-inset-bottom)); --safe-top:env(safe-area-inset-top);
+}
+html[data-theme="dark"]{
+  --bg:#000000; --surface:#111214; --surface2:#1c1d20; --text:#f5f5f7; --muted:#a1a1a6; --line:rgba(255,255,255,.08);
+  --accent:#f5f5f7; --blue:#5aa8ff; --green:#56d39c; --orange:#ffb44d; --pink:#ff8dbb; --shadow:0 12px 32px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font:500 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;padding-bottom:var(--safe-bottom);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+button,input{font:inherit} a{color:inherit;text-decoration:none}
+.app{max-width:860px;margin:0 auto;min-height:100dvh}
+.topbar{position:sticky;top:0;z-index:40;padding:calc(12px + var(--safe-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand h1{margin:0;font-size:1.05rem}.brand p{margin:2px 0 0;font-size:.8rem;color:var(--muted)}
+.iconbtn{width:40px;height:40px;border:none;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--text)}
+main{padding:14px;display:grid;gap:14px}
+.hero,.panel,.card,.slot{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:26px}
+.hero{padding:18px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+.hero h2{margin:12px 0 0;font-size:1.9rem;line-height:1.03;letter-spacing:-.03em}.hero p{margin:10px 0 0;color:var(--muted);max-width:60ch}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.kpi{padding:10px;border-radius:18px;background:var(--surface2);border:1px solid var(--line)}.kpi b{display:block}.kpi span{font-size:.74rem;color:var(--muted)}
+.search{display:flex;gap:10px;align-items:center;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.search input{border:none;outline:none;background:transparent;width:100%;color:var(--text)}
+.row{display:flex;gap:8px;overflow:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.chip,.tabbtn,.miniBtn{border:none;border-radius:999px;padding:10px 13px;white-space:nowrap;background:var(--surface);border:1px solid var(--line);color:var(--text);box-shadow:var(--shadow)}
+.chip.active,.tab.active{background:var(--accent);color:var(--bg);border-color:transparent}.tab.active span{color:inherit}
+.head{display:flex;justify-content:space-between;align-items:end;gap:10px}.head h3{margin:0;font-size:1rem}.head span{font-size:.82rem;color:var(--muted)}
+.view{display:none;gap:12px}.view.active{display:grid}
+.grid{display:grid;gap:12px}
+.card{padding:14px}.cardTop{display:flex;justify-content:space-between;gap:10px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.tag{padding:6px 9px;border-radius:999px;font-size:.68rem;border:1px solid var(--line);background:var(--surface2);color:var(--muted)}.tag.blue{color:var(--blue)}.tag.green{color:var(--green)}.tag.orange{color:var(--orange)}.tag.pink{color:var(--pink)}
+.name{margin:0;font-size:1rem;line-height:1.22}.sub{margin:4px 0 0;color:var(--muted);font-size:.86rem}
+.save{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--muted)}.save.on{background:var(--accent);color:var(--bg);border-color:transparent}
+.meta{display:grid;gap:8px;margin-top:12px}.metaRow{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:.86rem}.metaLabel{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.program{margin-top:12px;padding:11px;border-radius:18px;background:var(--surface2);border:1px solid var(--line)}.program b{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}.mini{padding:6px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.btn{min-height:42px;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);display:flex;align-items:center;justify-content:center}.btn.primary{background:var(--accent);color:var(--bg);border-color:transparent}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:10px}.miniCard{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.miniCard h4{margin:8px 0 4px;font-size:.95rem}.miniCard p{margin:0;color:var(--muted);font-size:.82rem}
+.mapWrap{display:grid;gap:12px}.schematic{padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+svg{width:100%;height:auto;display:block}.areaLabel{font-size:16px;fill:var(--muted);font-family:system-ui,sans-serif}.pin{cursor:pointer;transition:transform .15s ease}.pin.active{stroke:var(--accent);stroke-width:4}.pin:hover{transform:scale(1.08);transform-origin:center}
+.legend{font-size:.8rem;color:var(--muted)}
+.empty{padding:18px;border-radius:20px;border:1px dashed var(--line);background:var(--surface);color:var(--muted)}
+.slot{padding:12px}.slotHead{display:flex;justify-content:space-between;align-items:center}.slotHead h4{margin:0;font-size:.95rem}.slotHead span{font-size:.8rem;color:var(--muted)}.stop{margin-top:8px;padding:10px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)}.stop h5{margin:0;font-size:.88rem}.stop p{margin:4px 0 0;color:var(--muted);font-size:.78rem}.stopActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.stopActions button{border:none;border-radius:999px;padding:7px 10px;background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(860px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 88%,transparent) 24%,var(--bg));backdrop-filter:blur(18px)}
+.tab{min-height:58px;border:none;border-radius:18px;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);display:grid;place-items:center;gap:4px;color:var(--muted)}.tab span{font-size:.68rem;font-weight:700}
+@media (min-width:900px){.app{max-width:1140px}.tabbar{width:min(1140px,100%)} main{grid-template-columns:1.1fr .9fr}.hero,.panel,.searchPanel,.view{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="toprow">
+    <div class="brand"><h1>Milano Week</h1><p>fully functional local guide · design week 2026</p></div>
+    <button class="iconbtn" id="themeToggle" aria-label="Toggle black and white mode">◐</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">20–26 April 2026 · clean phone guide</div>
+    <h2>Everything working. Fast to scan. Easy to trust.</h2>
+    <p>This rebuild removes fragile external dependencies, fixes broken connections, and makes the guide feel stable on a phone: search, filters, favorites, planner, black/white mode, map view, and content browsing all work from one local file.</p>
+    <div class="kpis"><div class="kpi"><b>25</b><span>curated stops</span></div><div class="kpi"><b>Top 20</b><span>shown first</span></div><div class="kpi"><b>Saved</b><span>stays on device</span></div><div class="kpi"><b>Map</b><span>local schematic</span></div></div>
+  </section>
+
+  <section class="panel" style="padding:14px">
+    <div class="head"><h3>Overview</h3><span>start here</span></div>
+    <div class="overview">
+      <div class="miniCard"><div class="tag blue">Go first</div><h4>Essential exhibitions</h4><p>Alcova, JR, Renaissance of the Real, Serotonin, Metamorphosis in Motion, Triennale.</p></div>
+      <div class="miniCard"><div class="tag orange">Brand highlights</div><h4>Best brand installations</h4><p>Grand Seiko, Valcucine, GROHE SPA, Audi, Škoda Auto, Veuve Clicquot, Kia.</p></div>
+      <div class="miniCard"><div class="tag green">FMCG</div><h4>Easy lifestyle stops</h4><p>Kellogg’s Extra Hub, Aesop, Marvis, IKEA, Veuve Clicquot.</p></div>
+      <div class="miniCard"><div class="tag pink">By area</div><h4>Walk smarter</h4><p>Brera for density, Porta Venezia for big installs, Tortona for activations, 5VIE for Palazzo Litta.</p></div>
+    </div>
+  </section>
+
+  <section class="searchPanel" style="display:grid;gap:10px">
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search exhibition, brand, area, venue…" autocomplete="off"></label>
+    <div class="row" id="quickFilters"></div>
+  </section>
+
+  <section class="view active" id="discoverView">
+    <div class="row" id="categoryFilters"></div>
+    <div class="row" id="areaFilters"></div>
+    <div class="head"><h3>Discover</h3><span id="discoverCount"></span></div>
+    <div class="grid" id="discoverGrid"></div>
+  </section>
+
+  <section class="view" id="brandView">
+    <div class="row" id="brandFilters"></div>
+    <div class="head"><h3>Brands</h3><span id="brandCount"></span></div>
+    <div class="grid" id="brandGrid"></div>
+  </section>
+
+  <section class="view" id="mapView">
+    <div class="head"><h3>Map</h3><span>tap dots or cards</span></div>
+    <div class="schematic">
+      <svg id="schematicMap" viewBox="0 0 1000 680" aria-label="Milano Design Week map view">
+        <rect x="0" y="0" width="1000" height="680" rx="26" fill="var(--surface2)"></rect>
+        <text x="620" y="180" class="areaLabel">Brera</text>
+        <text x="715" y="150" class="areaLabel">Porta Venezia</text>
+        <text x="330" y="470" class="areaLabel">Tortona</text>
+        <text x="455" y="300" class="areaLabel">5VIE</text>
+        <text x="210" y="235" class="areaLabel">Alcova</text>
+        <g id="mapPins"></g>
+      </svg>
+    </div>
+    <div class="row" id="mapFilters"></div>
+    <div class="legend">Blue = essential, orange = brand / automotive, green = FMCG / design spaces, pink = hidden gems.</div>
+    <div class="grid" id="mapGrid"></div>
+  </section>
+
+  <section class="view" id="savedView">
+    <div class="head"><h3>Saved</h3><span id="savedCount"></span></div>
+    <div id="savedGrid"></div>
+  </section>
+
+  <section class="view" id="planView">
+    <div class="row"><button class="chip" data-template="brera">Brera day</button><button class="chip" data-template="porta">Porta Venezia day</button><button class="chip" data-template="fmcg">FMCG + Tortona</button><button class="chip" data-template="big">Big installs</button><button class="chip" id="clearPlan">Clear</button></div>
+    <div class="head"><h3>Plan</h3><span id="planCount"></span></div>
+    <div id="planSlots" style="display:grid;gap:12px"></div>
+    <div class="card">
+      <div class="head"><h3>Share plan</h3><span>copy</span></div>
+      <p class="sub" id="shareText">No plan yet.</p>
+      <div class="actions"><button class="btn" id="copyPlan">Copy</button><button class="btn" id="showSavedMap">Saved on map</button><button class="btn" id="showPlanMap">Plan on map</button><button class="btn primary" id="backToDiscover">Browse</button></div>
+    </div>
+  </section>
+</main>
+<nav class="tabbar">
+  <button class="tab active" data-view="discoverView">≡<span>Discover</span></button>
+  <button class="tab" data-view="brandView">#<span>Brands</span></button>
+  <button class="tab" data-view="mapView">⌖<span>Map</span></button>
+  <button class="tab" data-view="savedView">♥<span>Saved</span></button>
+  <button class="tab" data-view="planView">✓<span>Plan</span></button>
+</nav>
+</div>
+<script>
+const places = [
+{id:'alcova',name:'Alcova 2026',brand:'Alcova',area:'Baggio / Primaticcio',location:'Baggio Military Hospital + Villa Pestarini',dates:'20–26 Apr',hours:'Check official visit page',why:'The strongest destination-scale design-space visit of the week.',time:'3–5 h',booking:'Check ticket / visit page',bookingLevel:'required',priority:1,cats:['Must Visit','Important Exhibitions','Design Spaces'],program:['Half-day','Architecture-first','Go early'],lat:45.4691,lng:9.1135,maps:'https://www.google.com/maps/search/?api=1&query=Baggio+Military+Hospital+Milan'},
+{id:'jr',name:'Inside Out',brand:'JR',area:'Porta Venezia',location:'Piscina Cozzi, Viale Tunisia 35',dates:'21–26 Apr',hours:'Check venue schedule',why:'A major participatory art installation in a memorable historic pool.',time:'35–55 min',booking:'Check access',bookingLevel:'check',priority:2,cats:['Must Visit','Important Exhibitions','Big Installations'],program:['Historic pool','Participatory','High priority'],lat:45.4785,lng:9.2048,maps:'https://www.google.com/maps/search/?api=1&query=Viale+Tunisia+35+Milan'},
+{id:'renaissance',name:'Renaissance of the Real',brand:'USM x Snøhetta x Annabelle Schneider',area:'Porta Venezia',location:'Fondazione Luigi Rovati, Corso Venezia 52',dates:'21–26 Apr',hours:'10:00–19:00',why:'A calm multisensory installation with major exhibition quality.',time:'45–70 min',booking:'Registration at entrance',bookingLevel:'suggested',priority:3,cats:['Must Visit','Important Exhibitions','Big Installations','Design Spaces'],program:['17:00–18:30 vinyl sessions','Museum garden','Sensory reset'],lat:45.4730,lng:9.1998,maps:'https://www.google.com/maps/search/?api=1&query=Corso+Venezia+52+Milan'},
+{id:'serotonin',name:'Serotonin – the chemistry of happiness',brand:'American Express x Sara Ricciardi',area:'Brera',location:'Pinacoteca di Brera loggia, Via Brera 28',dates:'21–26 Apr',hours:'Check daily schedule',why:'A central immersive Brera stop that is easy to combine with other top picks.',time:'25–40 min',booking:'Open public access, check details',bookingLevel:'check',priority:4,cats:['Must Visit','Important Exhibitions','Big Installations','Brand Shows'],program:['Inflatable forms','Central Brera','Easy to pair'],lat:45.4718,lng:9.1886,maps:'https://www.google.com/maps/search/?api=1&query=Via+Brera+28+Milan'},
+{id:'grandseiko',name:'The Nature of Time',brand:'Grand Seiko',area:'Brera',location:'Galleria Il Castello, Via Brera 16',dates:'20–26 Apr',hours:'Check official schedule',why:'One of the most refined craft-forward brand installations in Brera.',time:'45–60 min',booking:'Check access',bookingLevel:'check',priority:5,cats:['Must Visit','Brand Shows'],program:['Quiet','Elegant','Easy Brera stack'],lat:45.4728,lng:9.1878,maps:'https://www.google.com/maps/search/?api=1&query=Via+Brera+16+Milan'},
+{id:'mosca',name:'Metamorphosis in Motion',brand:'Lina Ghotmeh for MoscaPartners Variations',area:'Magenta / 5VIE',location:'Palazzo Litta, Corso Magenta 24',dates:'21–26 Apr',hours:'21–25 Apr 10:00–20:00 · 26 Apr 10:00–18:00',why:'One of the week\'s essential courtyard installations and the centerpiece of MoscaPartners Variations.',time:'45–70 min',booking:'Check access; last entry may be earlier',bookingLevel:'check',priority:6,cats:['Must Visit','Important Exhibitions','Big Installations','Design Spaces'],program:['Lina Ghotmeh','Main courtyard','Best afternoon','Palazzo anchor'],lat:45.4654,lng:9.1754,maps:'https://www.google.com/maps/search/?api=1&query=Palazzo+Litta+Corso+Magenta+24+Milan'},
+{id:'triennale',name:'Continuous Present: Andrea Branzi by Toyo Ito',brand:'Triennale Milano',area:'Triennale / Sempione',location:'Triennale Milano, Viale Alemagna 6',dates:'Design Week period',hours:'Check museum schedule',why:'A major exhibition-level stop beyond the pop-up circuit.',time:'60–90 min',booking:'Museum ticket rules apply',bookingLevel:'suggested',priority:7,cats:['Must Visit','Important Exhibitions','Design Spaces'],program:['Museum show','Longer visit','Rainy-day stronghold'],lat:45.4725,lng:9.1702,maps:'https://www.google.com/maps/search/?api=1&query=Triennale+Milano'},
+{id:'skoda',name:'Ooooh, that’s EpiQ!',brand:'Škoda Auto',area:'Porta Venezia',location:'Palazzo del Senato, Via Senato 10',dates:'21–26 Apr',hours:'10:00–22:00',why:'One of the most important automotive installations, with a proper public program.',time:'35–60 min',booking:'Open exhibition access, some sessions require booking',bookingLevel:'suggested',priority:8,cats:['Brand Shows','Automotive','Big Installations'],program:['Interactive dome','Yoga 09:00','Talks + workshops'],lat:45.4714,lng:9.1974,maps:'https://www.google.com/maps/search/?api=1&query=Via+Senato+10+Milan'},
+{id:'audi',name:'The Origin',brand:'Audi x Zaha Hadid Architects',area:'Porta Venezia',location:'Portrait Milano, Corso Venezia 11',dates:'20–26 Apr',hours:'Check official daily schedule',why:'A high-profile architectural automotive installation and key east-side anchor.',time:'25–40 min',booking:'Check access on site',bookingLevel:'check',priority:9,cats:['Brand Shows','Automotive','Big Installations'],program:['Portrait Milano courtyard','Architecture crossover','Best with Porta route'],lat:45.4693,lng:9.1992,maps:'https://www.google.com/maps/search/?api=1&query=Corso+Venezia+11+Milan'},
+{id:'valcucine',name:'Crafting Forward',brand:'Valcucine',area:'Brera',location:'Corso Giuseppe Garibaldi 99',dates:'20–26 Apr',hours:'Daily schedule varies',why:'One of the cleanest showroom installations in Brera.',time:'30–45 min',booking:'Pre-registration recommended',bookingLevel:'suggested',priority:10,cats:['Must Visit','Brand Shows'],program:['Material-led','Good afternoon','Easy add-on'],lat:45.4771,lng:9.1846,maps:'https://www.google.com/maps/search/?api=1&query=Corso+Giuseppe+Garibaldi+99+Milan'},
+{id:'grohe',name:'GROHE SPA Aqua Sanctuary',brand:'GROHE SPA',area:'Brera',location:'Piccolo Teatro Studio Melato, Via Rivoli 6',dates:'22–26 Apr',hours:'Check official schedule',why:'A venue-led sensory installation with real spatial impact.',time:'30–45 min',booking:'Check entrance conditions',bookingLevel:'check',priority:11,cats:['Brand Shows','Big Installations','Design Spaces'],program:['Immersive','Midday','Near Brera core'],lat:45.4736,lng:9.1873,maps:'https://www.google.com/maps/search/?api=1&query=Via+Rivoli+6+Milan'},
+{id:'kellogg',name:'Kellogg’s Extra Hub',brand:'Kellogg’s Extra',area:'Tortona',location:'Via Tortona 34',dates:'21–26 Apr',hours:'09:00–18:00',why:'The best FMCG activation for workshops, tasting, and a useful daytime stop.',time:'45–75 min',booking:'Ceramic workshop requires pre-registration',bookingLevel:'suggested',priority:12,cats:['FMCG Brands','Brand Shows','Tortona'],program:['Taste stop','Workshop','Poster art'],lat:45.4521,lng:9.1653,maps:'https://www.google.com/maps/search/?api=1&query=Via+Tortona+34+Milan'},
+{id:'veuve',name:'Chasing the Sun',brand:'Veuve Clicquot',area:'Moscova',location:'Mediateca Santa Teresa, Via Moscova 28',dates:'20–26 Apr',hours:'Check schedule',why:'A strong consumer-brand installation, lively and easy to do.',time:'45–60 min',booking:'Pre-registration suggested',bookingLevel:'suggested',priority:13,cats:['Brand Shows','FMCG Brands'],program:['Lively','Best afternoon','Social stop'],lat:45.4781,lng:9.1885,maps:'https://www.google.com/maps/search/?api=1&query=Via+Moscova+28+Milan'},
+{id:'aesop',name:'The Factory of Light',brand:'Aesop',area:'Brera',location:'Chiostro di Santa Maria del Carmine, Piazza del Carmine 2',dates:'21–26 Apr',hours:'Check schedule',why:'A sensory light experience in one of Brera’s best settings.',time:'35–50 min',booking:'Check access',bookingLevel:'check',priority:14,cats:['Brand Shows','FMCG Brands','Big Installations'],program:['Sensory','Historic cloister','High priority'],lat:45.4752,lng:9.1837,maps:'https://www.google.com/maps/search/?api=1&query=Piazza+del+Carmine+2+Milan'},
+{id:'ikea',name:'Food For Thought',brand:'IKEA',area:'Porta Venezia',location:'Spazio Maiocchi, Via Achille Maiocchi 7',dates:'21–26 Apr',hours:'Check schedule',why:'A visible and accessible public installation in Porta Venezia.',time:'35–55 min',booking:'Check access',bookingLevel:'check',priority:15,cats:['Brand Shows','FMCG Brands','Important Exhibitions'],program:['Food + design','Accessible','Good area pairing'],lat:45.4797,lng:9.2096,maps:'https://www.google.com/maps/search/?api=1&query=Via+Achille+Maiocchi+7+Milan'},
+{id:'kia',name:'Opposites United: Journey of Reflection',brand:'Kia',area:'Turati / Brera edge',location:'Museo della Permanente, Via Turati 34',dates:'20–26 Apr',hours:'Check schedule',why:'A strong scenographic automotive installation in a major venue.',time:'25–40 min',booking:'Check access',bookingLevel:'check',priority:16,cats:['Brand Shows','Automotive','Big Installations'],program:['Reflective','Evening-friendly','Venue-led'],lat:45.4772,lng:9.1961,maps:'https://www.google.com/maps/search/?api=1&query=Via+Turati+34+Milan'},
+{id:'cupra',name:'BEYOND THE KNOWN',brand:'CUPRA',area:'Porta Nuova / Corso Como',location:'CUPRA Garage Milano, Corso Como 1',dates:'20–26 Apr',hours:'Check schedule',why:'A good north-cluster automotive stop with strong routing value.',time:'20–30 min',booking:'Check access',bookingLevel:'check',priority:17,cats:['Brand Shows','Automotive','Quick Hits'],program:['Quick','Good evening','Near Porta Nuova'],lat:45.4819,lng:9.1868,maps:'https://www.google.com/maps/search/?api=1&query=Corso+Como+1+Milan'},
+{id:'base',name:'Hello, Darkness',brand:'BASE Milano',area:'Tortona',location:'BASE Milano, Via Bergognone 34',dates:'20–26 Apr',hours:'Check schedule',why:'A major Tortona anchor with exhibitions, studios, and late programming.',time:'60–90 min',booking:'Check access',bookingLevel:'check',priority:18,cats:['Important Exhibitions','Design Spaces','Tortona'],program:['80+ designers','Open studios','Night program'],lat:45.4515,lng:9.1660,maps:'https://www.google.com/maps/search/?api=1&query=Via+Bergognone+34+Milan'},
+{id:'dropcity',name:'Dropcity labs + exhibitions',brand:'Dropcity',area:'Stazione Centrale',location:'Dropcity station tunnels',dates:'20–26 Apr',hours:'Check schedule',why:'One of the best process-and-making destinations in the city.',time:'60–90 min',booking:'Check access',bookingLevel:'check',priority:19,cats:['Important Exhibitions','Design Spaces'],program:['Labs','Materials','Destination visit'],lat:45.4862,lng:9.2047,maps:'https://www.google.com/maps/search/?api=1&query=Dropcity+Milan'},
+{id:'adi',name:'ADI Design Museum week program',brand:'ADI Design Museum',area:'Monumentale',location:'Piazza Compasso d’Oro 1',dates:'20–26 Apr',hours:'Museum schedule',why:'A serious design-history stop when you want context.',time:'60–90 min',booking:'Museum ticket rules apply',bookingLevel:'suggested',priority:20,cats:['Important Exhibitions','Design Spaces'],program:['Compasso d’Oro','Talks','Rainy-day anchor'],lat:45.4849,lng:9.1809,maps:'https://www.google.com/maps/search/?api=1&query=Piazza+Compasso+d%27Oro+1+Milan'},
+{id:'artemest',name:'L’Appartamento by Artemest',brand:'Artemest',area:'Porta Venezia',location:'Palazzo Donizetti, Via Donizetti 48',dates:'20–26 Apr',hours:'Check schedule',why:'A high-polish interiors and craft presentation in a palace setting.',time:'35–55 min',booking:'Check access',bookingLevel:'check',priority:21,cats:['Important Exhibitions','Design Spaces','Brand Shows'],program:['Italian craftsmanship','Palazzo','High polish'],lat:45.4687,lng:9.2077,maps:'https://www.google.com/maps/search/?api=1&query=Via+Gaetano+Donizetti+48+Milan'},
+{id:'gucci',name:'Gucci Memoria',brand:'Gucci',area:'Brera',location:'Chiostri di San Simpliciano, Piazza Paolo VI 6',dates:'20–26 Apr',hours:'Check schedule',why:'A stylish hidden-space stop in a strong historic venue.',time:'30–45 min',booking:'Check access',bookingLevel:'check',priority:22,cats:['Hidden Gems','Design Spaces'],program:['Historic setting','Morning','Brera'],lat:45.4746,lng:9.1860,maps:'https://www.google.com/maps/search/?api=1&query=Piazza+Paolo+VI+6+Milan'},
+{id:'apricots',name:'When Apricots Blossom',brand:'Palazzo Citterio',area:'Brera',location:'Via Brera 12',dates:'20–26 Apr',hours:'Check venue schedule',why:'Worth it for the venue and as a calmer Brera reset stop.',time:'25–35 min',booking:'Check access',bookingLevel:'check',priority:23,cats:['Hidden Gems','Design Spaces'],program:['Quiet','Venue-led','Easy stack'],lat:45.4729,lng:9.1888,maps:'https://www.google.com/maps/search/?api=1&query=Via+Brera+12+Milan'},
+{id:'marvis',name:'Refreshing Balloons',brand:'Marvis',area:'Brera',location:'Corso Garibaldi 50',dates:'20–26 Apr',hours:'Check schedule',why:'A quick, very visual consumer-brand stop on a main route.',time:'15–25 min',booking:'Open / check details',bookingLevel:'none',priority:24,cats:['FMCG Brands','Quick Hits'],program:['Fast','Photo stop','Main route'],lat:45.4762,lng:9.1852,maps:'https://www.google.com/maps/search/?api=1&query=Corso+Garibaldi+50+Milan'},
+{id:'loro',name:'La Prima Notte di Quiete',brand:'Loro Piana',area:'Moscova',location:'Cortile della Seta, Via Moscova 33',dates:'20–26 Apr',hours:'Check schedule',why:'One of the week’s bigger luxury-brand crowd magnets.',time:'30–45 min',booking:'Check access',bookingLevel:'check',priority:25,cats:['Brand Shows'],program:['Luxury','Best evening','Buzz'],lat:45.4784,lng:9.1881,maps:'https://www.google.com/maps/search/?api=1&query=Via+Moscova+33+Milan'}
+];
+const categories=['All','Must Visit','Important Exhibitions','Brand Shows','Automotive','FMCG Brands','Big Installations','Design Spaces','Quick Hits','Hidden Gems','Tortona','Booking Needed'];
+const areas=['All areas',...new Set(places.map(p=>p.area))];
+const brands=['All brands',...new Set(places.map(p=>p.brand).sort((a,b)=>a.localeCompare(b)))];
+const quicks=['Top 20','Must Visit','Important Exhibitions','Automotive','FMCG Brands','Brera','Porta Venezia','Tortona','5VIE'];
+const state={
+  view:'discoverView', category:'All', area:'All areas', brand:'All brands', query:'', activePin:null,
+  favorites:new Set(JSON.parse(localStorage.getItem('mdw11_favs')||'[]')),
+  plan:JSON.parse(localStorage.getItem('mdw11_plan')||'{"morning":[],"afternoon":[],"evening":[]}'),
+  theme:localStorage.getItem('mdw11_theme')||'light',
+  mapList:[...places]
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function persist(){localStorage.setItem('mdw11_favs',JSON.stringify([...state.favorites]));localStorage.setItem('mdw11_plan',JSON.stringify(state.plan));localStorage.setItem('mdw11_theme',state.theme)}
+function setTheme(theme){state.theme=theme;document.documentElement.setAttribute('data-theme',theme);$('#themeToggle').textContent=theme==='dark'?'☀︎':'◐';$('#themeColorMeta').setAttribute('content',theme==='dark'?'#000000':'#ffffff');persist();renderMap(state.mapList)}
+function toggleTheme(){setTheme(state.theme==='dark'?'light':'dark')}
+function tagClass(label){if(['Must Visit','Important Exhibitions'].includes(label)) return 'blue'; if(['FMCG Brands','Design Spaces','Tortona'].includes(label)) return 'green'; if(['Brand Shows','Automotive','Big Installations'].includes(label)) return 'orange'; if(label==='Hidden Gems') return 'pink'; return ''}
+function bookingTag(level){if(level==='required') return '<span class="tag pink">Book first</span>'; if(level==='suggested') return '<span class="tag orange">Booking suggested</span>'; if(level==='none') return '<span class="tag">Open access</span>'; return '<span class="tag">Check access</span>'}
+function matchesSearch(p){const q=state.query.trim().toLowerCase(); if(!q) return true; return [p.name,p.brand,p.area,p.location,p.cats.join(' '),p.program.join(' ')].join(' ').toLowerCase().includes(q)}
+function matchesCategory(p){if(state.category==='All') return true; if(state.category==='Booking Needed') return ['required','suggested'].includes(p.bookingLevel); return p.cats.includes(state.category)}
+function matchesArea(p){return state.area==='All areas'||p.area===state.area}
+function matchesBrand(p){return state.brand==='All brands'||p.brand===state.brand}
+function discoverList(){return [...places].filter(p=>matchesSearch(p)&&matchesCategory(p)&&matchesArea(p)).sort((a,b)=>a.priority-b.priority)}
+function brandsList(){return [...places].filter(p=>matchesSearch(p)&&matchesBrand(p)).sort((a,b)=>a.brand.localeCompare(b.brand)||a.priority-b.priority)}
+function saveIcon(id){return state.favorites.has(id)?'♥':'♡'}
+function card(p){return `<article class="card" data-id="${p.id}"><div class="cardTop"><div><div class="tags">${p.cats.slice(0,3).map(c=>`<span class="tag ${tagClass(c)}">${c}</span>`).join('')}<span class="tag">${p.area}</span>${bookingTag(p.bookingLevel)}</div><h4 class="name">${p.name}</h4><p class="sub">${p.brand}</p></div><button class="save ${state.favorites.has(p.id)?'on':''}" data-save="${p.id}">${saveIcon(p.id)}</button></div><div class="meta"><div class="metaRow"><div class="metaLabel">Location</div><div>${p.location}</div></div><div class="metaRow"><div class="metaLabel">When</div><div>${p.dates}<br>${p.hours}</div></div><div class="metaRow"><div class="metaLabel">Why go</div><div>${p.why}</div></div><div class="metaRow"><div class="metaLabel">Time</div><div>${p.time}</div></div><div class="metaRow"><div class="metaLabel">Booking</div><div>${p.booking}</div></div></div><div class="program"><b>Program cues</b><div class="row">${p.program.map(x=>`<span class="mini">${x}</span>`).join('')}</div></div><div class="actions"><button class="btn" data-add="${p.id}" data-slot="morning">Morning</button><button class="btn" data-add="${p.id}" data-slot="afternoon">Afternoon</button><button class="btn" data-add="${p.id}" data-slot="evening">Evening</button><a class="btn primary" href="${p.maps}" target="_blank" rel="noopener">Maps</a></div></article>`}
+function renderDiscover(){const list=discoverList(); $('#discoverCount').textContent=`${list.length} places`; $('#discoverGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">No results. Clear one filter or search term.</div>'}
+function renderBrands(){const list=brandsList(); $('#brandCount').textContent=`${list.length} places`; $('#brandGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">No results.</div>'}
+function renderSaved(){const list=places.filter(p=>state.favorites.has(p.id)); $('#savedCount').textContent=`${list.length} saved`; $('#savedGrid').innerHTML=list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">Save any stop you do not want to lose while walking.</div>'}
+function planSlot(name){const arr=state.plan[name]||[]; const items=arr.map(id=>places.find(p=>p.id===id)).filter(Boolean); return `<section class="slot"><div class="slotHead"><h4>${name[0].toUpperCase()+name.slice(1)}</h4><span>${items.length} stops</span></div>${items.length?items.map(p=>`<div class="stop"><h5>${p.name}</h5><p>${p.area} · ${p.time}</p><div class="stopActions"><button data-move="up" data-slot="${name}" data-id="${p.id}">Up</button><button data-move="down" data-slot="${name}" data-id="${p.id}">Down</button><button data-remove="${p.id}" data-slot="${name}">Remove</button></div></div>`).join(''):'<div class="empty">Add from any card.</div>'}</section>`}
+function renderPlan(){ $('#planSlots').innerHTML=['morning','afternoon','evening'].map(planSlot).join(''); const total=['morning','afternoon','evening'].reduce((n,s)=>n+state.plan[s].length,0); $('#planCount').textContent=total?`${total} stops planned`:'start with a template'; const text=['morning','afternoon','evening'].flatMap(s=>state.plan[s].map(id=>places.find(p=>p.id===id)?.name).filter(Boolean)).join(' → '); $('#shareText').textContent=text?`Milano plan: ${text}`:'No plan yet.' }
+function quickActive(q){if(q==='Top 20') return state.category==='All'&&state.area==='All areas'; if(q==='5VIE') return state.area==='Magenta / 5VIE'; if(['Brera','Porta Venezia','Tortona'].includes(q)) return state.area===q; return state.category===q}
+function renderFilters(){ $('#quickFilters').innerHTML=quicks.map(q=>`<button class="tabbtn ${quickActive(q)?'active':''}" data-quick="${q}">${q}</button>`).join(''); $('#categoryFilters').innerHTML=categories.map(c=>`<button class="chip ${state.category===c?'active':''}" data-category="${c}">${c}</button>`).join(''); $('#areaFilters').innerHTML=areas.map(a=>`<button class="chip ${state.area===a?'active':''}" data-area="${a}">${a}</button>`).join(''); $('#brandFilters').innerHTML=brands.map(b=>`<button class="chip ${state.brand===b?'active':''}" data-brand="${b}">${b}</button>`).join(''); $('#mapFilters').innerHTML=['All pins','Top 20','Must Visit','Important Exhibitions','Automotive','FMCG Brands','Brera','Porta Venezia','Tortona','5VIE'].map(x=>`<button class="chip" data-mapfilter="${x}">${x}</button>`).join(''); }
+function setView(id){state.view=id; $$('.view').forEach(v=>v.classList.toggle('active',v.id===id)); $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===id))}
+function addToPlan(id,slot){ if(Object.values(state.plan).some(arr=>arr.includes(id))) return; state.plan[slot].push(id); renderPlan(); persist(); setView('planView') }
+function removeFromPlan(id,slot){ state.plan[slot]=state.plan[slot].filter(x=>x!==id); renderPlan(); persist() }
+function moveInPlan(id,slot,dir){ const arr=state.plan[slot], i=arr.indexOf(id), j=dir==='up'?i-1:i+1; if(i<0||j<0||j>=arr.length) return; [arr[i],arr[j]]=[arr[j],arr[i]]; renderPlan(); persist() }
+function applyQuick(q){ if(q==='Top 20'){state.category='All';state.area='All areas'} else if(q==='5VIE'){state.category='All';state.area='Magenta / 5VIE'} else if(['Brera','Porta Venezia','Tortona'].includes(q)){state.category='All';state.area=q} else {state.category=q;state.area='All areas'} renderFilters(); renderDiscover() }
+function mapSubset(name){ let list=[...places]; if(name==='Top 20') list=places.slice(0,20); if(name==='Must Visit') list=places.filter(p=>p.cats.includes('Must Visit')); if(name==='Important Exhibitions') list=places.filter(p=>p.cats.includes('Important Exhibitions')); if(name==='Automotive') list=places.filter(p=>p.cats.includes('Automotive')); if(name==='FMCG Brands') list=places.filter(p=>p.cats.includes('FMCG Brands')); if(name==='Brera') list=places.filter(p=>p.area==='Brera'); if(name==='Porta Venezia') list=places.filter(p=>p.area==='Porta Venezia'); if(name==='Tortona') list=places.filter(p=>p.area==='Tortona'); if(name==='5VIE') list=places.filter(p=>p.area==='Magenta / 5VIE'); return list }
+function pinColor(p){if(p.cats.includes('Must Visit')||p.cats.includes('Important Exhibitions')) return getComputedStyle(document.documentElement).getPropertyValue('--blue').trim(); if(p.cats.includes('FMCG Brands')||p.cats.includes('Design Spaces')) return getComputedStyle(document.documentElement).getPropertyValue('--green').trim(); if(p.cats.includes('Hidden Gems')) return getComputedStyle(document.documentElement).getPropertyValue('--pink').trim(); return getComputedStyle(document.documentElement).getPropertyValue('--orange').trim()}
+function renderMap(list){ state.mapList=[...list]; const svg=$('#mapPins'); const minLng=Math.min(...places.map(p=>p.lng)), maxLng=Math.max(...places.map(p=>p.lng)); const minLat=Math.min(...places.map(p=>p.lat)), maxLat=Math.max(...places.map(p=>p.lat)); const x=v=>120 + ((v-minLng)/(maxLng-minLng))*760; const y=v=>90 + (1-((v-minLat)/(maxLat-minLat)))*500; svg.innerHTML=list.map(p=>`<g class="pinWrap" data-pin="${p.id}"><circle class="pin ${state.activePin===p.id?'active':''}" cx="${x(p.lng).toFixed(1)}" cy="${y(p.lat).toFixed(1)}" r="12" fill="${pinColor(p)}" stroke="#fff" stroke-width="3"></circle><title>${p.name}</title></g>`).join(''); }
+function renderMapGrid(list){ $('#mapGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Nothing on this map filter.</div>' }
+function toggleSave(id){ state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id); persist(); renderDiscover(); renderBrands(); renderSaved(); renderMapGrid(state.mapList) }
+function planItems(){ return ['morning','afternoon','evening'].flatMap(s=>state.plan[s].map(id=>places.find(p=>p.id===id)).filter(Boolean)) }
+function applyTemplate(name){ state.plan={morning:[],afternoon:[],evening:[]}; if(name==='brera'){state.plan.morning=['serotonin','grandseiko','apricots'];state.plan.afternoon=['grohe','valcucine'];state.plan.evening=['gucci','veuve'];} if(name==='porta'){state.plan.morning=['jr','renaissance'];state.plan.afternoon=['skoda','audi','ikea'];state.plan.evening=['kia'];} if(name==='fmcg'){state.plan.morning=['kellogg'];state.plan.afternoon=['base','veuve'];state.plan.evening=['marvis'];} if(name==='big'){state.plan.morning=['jr','renaissance'];state.plan.afternoon=['alcova'];state.plan.evening=['mosca'];} renderPlan(); persist(); setView('planView') }
+function init(){ setTheme(state.theme==='dark'?'dark':'light'); renderFilters(); renderDiscover(); renderBrands(); renderSaved(); renderPlan(); renderMap(places); renderMapGrid(places); }
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-view]'); if(t){setView(t.dataset.view); return;}
+  const q=e.target.closest('[data-quick]'); if(q){applyQuick(q.dataset.quick); return;}
+  const c=e.target.closest('[data-category]'); if(c){state.category=c.dataset.category; renderFilters(); renderDiscover(); return;}
+  const a=e.target.closest('[data-area]'); if(a){state.area=a.dataset.area; renderFilters(); renderDiscover(); return;}
+  const b=e.target.closest('[data-brand]'); if(b){state.brand=b.dataset.brand; renderFilters(); renderBrands(); return;}
+  const s=e.target.closest('[data-save]'); if(s){toggleSave(s.dataset.save); return;}
+  const add=e.target.closest('[data-add]'); if(add){addToPlan(add.dataset.add, add.dataset.slot); return;}
+  const rem=e.target.closest('[data-remove]'); if(rem){removeFromPlan(rem.dataset.remove, rem.dataset.slot); return;}
+  const mv=e.target.closest('[data-move]'); if(mv){moveInPlan(mv.dataset.id, mv.dataset.slot, mv.dataset.move); return;}
+  const temp=e.target.closest('[data-template]'); if(temp){applyTemplate(temp.dataset.template); return;}
+  const mf=e.target.closest('[data-mapfilter]'); if(mf){const list = mf.dataset.mapfilter==='All pins' ? places : mapSubset(mf.dataset.mapfilter); renderMap(list); renderMapGrid(list); setView('mapView'); return;}
+  const pin=e.target.closest('[data-pin]'); if(pin){state.activePin=pin.dataset.pin; const el=document.querySelector(`[data-id="${state.activePin}"]`); renderMap(state.mapList); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); return;}
+});
+$('#searchInput').addEventListener('input',e=>{state.query=e.target.value; renderDiscover(); renderBrands();});
+$('#themeToggle').addEventListener('click',toggleTheme);
+$('#clearPlan').addEventListener('click',()=>{state.plan={morning:[],afternoon:[],evening:[]}; renderPlan(); persist();});
+$('#copyPlan').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#shareText').textContent); $('#copyPlan').textContent='Copied'; setTimeout(()=>$('#copyPlan').textContent='Copy',1200);}catch(e){}});
+$('#showSavedMap').addEventListener('click',()=>{const list=places.filter(p=>state.favorites.has(p.id)); renderMap(list.length?list:places); renderMapGrid(list.length?list:places); setView('mapView');});
+$('#showPlanMap').addEventListener('click',()=>{const list=planItems(); renderMap(list.length?list:places); renderMapGrid(list.length?list:places); setView('mapView');});
+$('#backToDiscover').addEventListener('click',()=>setView('discoverView'));
+init();
+</script>
+</body>
